@@ -3,7 +3,7 @@
 <YOUR_ONE_LINE_BIO — e.g. "Software engineer focused on test automation and frontend for AI-driven cloud tooling.">
 
 - 🧪 I build **end-to-end test automation** for a cross-platform **Tauri** desktop app: WebdriverIO + TypeScript suites, scenario-driven test runs, and CI reporting.
-- 🌐 I build **web apps** with **React, Next.js, and Tailwind CSS**, like a company website and worker invoicing portal ([padmavathi-constructions](https://github.com/Theja27153/desktop-tutorial)).
+- 🌐 I build **web apps** with **React, Next.js, and Tailwind CSS**, like a company website and worker invoicing portal ([padmavathi-constructions](https://github.com/Theja27153/padmavathi-constructions)).
 - 🌱 Currently exploring: <WHAT_YOU_ARE_LEARNING>
 - 📫 Reach me: [LinkedIn](<YOUR_LINKEDIN_URL>) · <YOUR_EMAIL_OR_PORTFOLIO_URL>
 
@@ -36,6 +36,6 @@
 
 | Project | What it is | Stack |
 | --- | --- | --- |
-| [**Padmavathi Constructions**](https://github.com/Theja27153/desktop-tutorial) | Company website + login-protected worker portal for creating and tracking GST invoices | Next.js 16 · React 19 · TypeScript · Tailwind 4 · Vitest · GitHub Actions |
+| [**Padmavathi Constructions**](https://github.com/Theja27153/padmavathi-constructions) | Company website + login-protected worker portal for creating and tracking GST invoices | Next.js 16 · React 19 · TypeScript · Tailwind 4 · Vitest · GitHub Actions |
 
 <!-- Add more rows here as you publish personal projects. -->
