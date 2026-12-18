@@ -4,12 +4,14 @@ I build web applications and automation tools, with an emphasis on testing, reli
 
 ## Featured projects
 
-| Project | Highlights | Technology |
-| --- | --- | --- |
-| [Padmavathi Constructions](https://github.com/Theja27153/padmavathi-constructions) | Responsive company website and worker portal for creating, viewing, and tracking GST invoices. Includes a demo data layer and automated tests. | Next.js, React, TypeScript, Tailwind CSS, Vitest |
-| [Bellhaven CRM Ownership Sync](https://github.com/Theja27153/bellhaven-sync) | Reconciles website and CRM records, detects duplicate or outdated accounts, and queues proposed changes for human approval. Includes a local review app and tests for matching and write safeguards. | Python, SQLite, FastAPI, pytest |
+| Project | Live demo | Highlights | Technology |
+| --- | --- | --- | --- |
+| [Padmavathi Constructions](https://github.com/Theja27153/padmavathi-constructions) | [Website](https://padmavathi-constructions.vercel.app/) · [Try worker portal](https://padmavathi-constructions.vercel.app/login) | Responsive company website and an isolated workspace for creating, viewing, and tracking sample GST invoices. | Next.js, React, TypeScript, Tailwind CSS, Vitest |
+| [Bellhaven CRM Ownership Sync](https://github.com/Theja27153/bellhaven-sync) | [Try review workstation](https://theja27153.github.io/bellhaven-sync/) | Reconciles website and CRM records, detects duplicates and queues proposed changes for human approval. The live demo uses synthetic records. | Python, SQLite, FastAPI, pytest |
 
-Both repositories include setup instructions, implementation details, and tests that run locally.
+Both live demos are self-contained sandboxes that use sample data. The repositories include setup instructions, test suites, and implementation guides.
+
+[Engineering notes](ENGINEERING.md) cover system design, reliability decisions, deployment architecture, and production migration paths.
 
 ## Engineering interests
 
