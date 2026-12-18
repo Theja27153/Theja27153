@@ -37,7 +37,7 @@ The model removes the need for shared mutable server state and an external datab
 | Invoicing | Server-side calculations and printable sample invoices | Immutable ledger, audit history and region-specific accounting requirements |
 | User data | Illustrative data and demo-only submissions | Data classification, retention policies, secure upload handling and consent |
 
-The local checks include linting, 16 unit tests for invoice validation and encryption, the production build, and a dependency vulnerability audit. The cross-instance smoke test uses two independent Next.js servers with the same key to verify that an invoice created on one is visible on the other, while a separate guest session remains isolated.
+The local checks include linting, 16 unit tests for invoice validation and encryption, the production build, and a dependency vulnerability audit. At viewport widths of 375, 768 and 1,280 pixels, browser checks confirmed that the navigation stays available and the document has no horizontal overflow. The cross-instance smoke test uses two independent Next.js servers with the same key to verify that an invoice created on one is visible on the other, while a separate guest session remains isolated.
 
 ## 2. Bellhaven CRM Ownership Sync · reviewable reconciliation
 
@@ -67,7 +67,7 @@ The loopback-only tool uses a trusted-host allowlist, same-origin request checks
 
 The public client consumes a deterministic synthetic dataset produced by the actual Python reconciliation code. Visitors can inspect evidence and make simulated review decisions in their browser. No CRM credential, contact record, network write endpoint, or local review database is shipped in the published artifact. The real CLI and FastAPI review tool remain available locally for authorized integrations.
 
-A GitHub Actions pipeline regenerates the synthetic fixture, compares it with the tracked output, runs 37 offline tests, and publishes the dedicated demo directory. Relative asset paths keep the project portable across subdirectory hosting.
+A GitHub Actions pipeline regenerates the synthetic fixture, compares it with the tracked output, runs 37 offline tests, and publishes the dedicated demo directory. Relative asset paths keep the project portable across subdirectory hosting. The published demo contains approximately 58 KB of HTML, JavaScript, CSS and generated JSON before transfer compression, and requires no backend runtime.
 
 ### Trade-offs and migration path
 
