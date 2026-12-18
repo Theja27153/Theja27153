@@ -12,15 +12,19 @@ The prototype held sessions, worker edits, and invoices in JavaScript process me
 
 ### Architecture
 
-```mermaid
-flowchart LR
-    Browser[Visitor browser] --> Route[Next.js route handler]
-    Browser --> View[Next.js server component]
-    Route --> Validation[Validate and recalculate totals]
-    Route --> Cookie[Authenticated encrypted session cookie]
-    Cookie --> View
-    Route --> Fixtures[Immutable sample data]
-    View --> Fixtures
+```text
+Visitor browser
+  |                           ^
+  | request                   | Set-Cookie + response
+  v                           |
+Next.js route handler --------+
+  |-- validate inputs and recalculate totals
+  |-- read/write authenticated encrypted session cookie
+  `-- read immutable sample fixtures
+
+Next.js server component
+  |-- decrypt and validate session cookie
+  `-- render session state with immutable sample fixtures
 ```
 
 The demo keeps a bounded workspace in an authenticated AES-256-GCM cookie. The server encrypts and authenticates the payload with a deployment secret and a fresh random IV. Any instance that has the same secret can recover the session independently. The cookie is HTTP-only, Secure in production, marked SameSite=Lax, and expires after eight hours. Invalid or oversized tokens are rejected. The server derives invoice visibility from the session and recalculates monetary totals from validated line items.
@@ -47,18 +51,24 @@ The local checks include linting, 16 unit tests for invoice validation and encry
 
 CRM identities cannot be matched reliably by names alone. A normalized street address, locality and ZIP code provide stronger matching evidence, and duplicate records require deterministic ranking. Ownership-change proposals also depend on financial state. For example, an account with outstanding receivables may require a new relationship rather than an in-place parent change.
 
-```mermaid
-flowchart TD
-    Site[Operator directory] --> Normalize[Normalize locations]
-    CRM[CRM records] --> Match[Deterministic reconciliation]
-    Normalize --> Match
-    Match --> Proposals[Proposals and evidence]
-    Proposals --> Queue[SQLite review ledger]
-    Queue --> Decision{Human decision}
-    Decision -->|Approve| Recheck[Revalidate current CRM state]
-    Recheck --> Apply[Apply documented changes]
-    Decision -->|Reject| Ledger[Record decision]
-    Apply --> Ledger
+```text
+Operator directory --> Normalize locations --+
+                                              v
+CRM records ------------------> Deterministic reconciliation
+                                              |
+                                    Proposals and evidence
+                                              |
+                                      SQLite review ledger
+                                              |
+                                       Human decision
+                                        /            \
+                                    Approve         Reject
+                                       |               |
+                               Revalidate CRM          |
+                                       |               |
+                            Apply documented changes   |
+                                       |               |
+                                       +----> Record decision
 ```
 
 The loopback-only tool uses a trusted-host allowlist, same-origin request checks and a random CSRF form token. It keeps review state and partial-write progress in SQLite. A proposal is claimed before application, and reconciliation checks incomplete or repeated pagination instead of silently trusting a truncated dataset. An interrupted approval remains pending for resumption, and a partially applied proposal cannot be rejected as though nothing had changed.
