@@ -1,0 +1,49 @@
+name: Amplify traffic usage alerts
+run-name: ${{ inputs.test_alert && 'TEST ALERT - Amplify traffic' || 'Amplify traffic usage check' }}
+
+on:
+  schedule:
+    - cron: '23 14 * * *'
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: Send a labeled alert with synthetic threshold readings
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: amplify-traffic-usage
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_MAX_ATTEMPTS: '1'
+      AWS_PAGER: ''
+      TEST_ALERT: ${{ inputs.test_alert || false }}
+
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5
+        if: ${{ !inputs.test_alert }}
+        with:
+          aws-region: us-east-2
+          role-to-assume: ${{ secrets.AMPLIFY_TRAFFIC_READER_ROLE }}
+          role-session-name: amplify-traffic-check
+          role-duration-seconds: 900
+          mask-aws-account-id: true
+          disable-retry: true
+
+      - name: Check both apps against the 80% traffic thresholds
+        run: python3 .github/scripts/check_amplify_traffic.py
