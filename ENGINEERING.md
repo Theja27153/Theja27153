@@ -77,7 +77,7 @@ The loopback-only tool uses a trusted-host allowlist, same-origin request checks
 
 The public client consumes a deterministic synthetic dataset produced by the actual Python reconciliation code. Visitors can inspect evidence and make simulated review decisions in their browser. No CRM credential, contact record, network write endpoint, or local review database is shipped in the published artifact. The real CLI and FastAPI review tool remain available locally for authorized integrations.
 
-A GitHub Actions pipeline regenerates the synthetic fixture, compares it with the tracked output, runs 37 offline tests, and publishes the dedicated demo directory. Relative asset paths keep the project portable across subdirectory hosting. The published demo contains approximately 58 KB of HTML, JavaScript, CSS and generated JSON before transfer compression, and requires no backend runtime.
+A GitHub Actions pipeline regenerates the synthetic fixture, compares it with the tracked output, and runs 37 offline tests. The live demo on AWS Amplify serves the prebuilt demo directory. Relative asset paths keep the project portable across subdirectory hosting. The published demo contains approximately 58 KB of HTML, JavaScript, CSS and generated JSON before transfer compression, and requires no backend runtime.
 
 ### Trade-offs and migration path
 
@@ -86,5 +86,5 @@ A multi-user production reviewer would need authenticated roles, a durable share
 ## Technical references
 
 - [Next.js backends for frontends and function limitations](https://nextjs.org/docs/app/guides/backend-for-frontend)
-- [Vercel Next.js deployment](https://vercel.com/docs/frameworks/full-stack/nextjs)
-- [GitHub Pages custom workflow deployments](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+- [Next.js on AWS Amplify](https://docs.aws.amazon.com/amplify/latest/userguide/ssr-amplify-support.html)
+- [Prebuilt deployments on AWS Amplify](https://docs.aws.amazon.com/amplify/latest/userguide/manual-deploys.html)

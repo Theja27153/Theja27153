@@ -6,8 +6,8 @@ I build web applications and automation tools, with an emphasis on testing, reli
 
 | Project | Live demo | Highlights | Technology |
 | --- | --- | --- | --- |
-| [Padmavathi Constructions](https://github.com/Theja27153/padmavathi-constructions) | [Website](https://padmavathi-constructions.vercel.app/) · [Try worker portal](https://padmavathi-constructions.vercel.app/login) | Responsive company website and an isolated workspace for creating, viewing, and tracking sample GST invoices. | Next.js, React, TypeScript, Tailwind CSS, Vitest |
-| [Bellhaven CRM Ownership Sync](https://github.com/Theja27153/bellhaven-sync) | [Try review workstation](https://theja27153.github.io/bellhaven-sync/) | Reconciles website and CRM records, detects duplicates and queues proposed changes for human approval. The live demo uses synthetic records. | Python, SQLite, FastAPI, pytest |
+| [Padmavathi Constructions](https://github.com/Theja27153/padmavathi-constructions) | [Website](https://padmavathi-constructions.amplify.app/) · [Try worker portal](https://padmavathi-constructions.amplify.app/login) | Responsive company website and an isolated workspace for creating, viewing, and tracking sample GST invoices. | Next.js, React, TypeScript, Tailwind CSS, Vitest |
+| [Bellhaven CRM Ownership Sync](https://github.com/Theja27153/bellhaven-sync) | [Try review workstation](https://bellhaven-sync.amplify.app/) | Reconciles website and CRM records, detects duplicates and queues proposed changes for human approval. The live demo uses synthetic records. | Python, SQLite, FastAPI, pytest |
 
 Both live demos are self-contained sandboxes that use sample data. The repositories include setup instructions, test suites, and implementation guides.
 
