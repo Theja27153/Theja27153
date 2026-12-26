@@ -13,6 +13,11 @@ Both live demos are self-contained sandboxes that use sample data. The repositor
 
 [Engineering notes](ENGINEERING.md) cover system design, reliability decisions, deployment architecture, and production migration paths.
 
+## Certifications
+
+- [AWS Certified AI Practitioner (AIF-C01)](https://www.credly.com/badges/b7b0c4ea-4747-43ed-8f40-263a127fd336/linked_in_profile) · Amazon Web Services · Valid through August 2029
+- [AWS Certified Cloud Practitioner (CLF-C02)](https://www.credly.com/badges/ccafa64b-9329-4c19-997c-1c44c75c84ff/linked_in_profile) · Amazon Web Services · Valid through July 2029
+
 ## Engineering interests
 
 - **Test automation** — TypeScript, WebdriverIO, Mocha, and end-to-end scenarios for desktop applications.
